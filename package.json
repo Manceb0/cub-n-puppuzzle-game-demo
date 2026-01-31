@@ -1,0 +1,13 @@
+{
+  "name": "cub-n-puppuzzle-game",
+  "version": "1.0.0",
+  "description": "Cub n Pup puzzle game - optimized for 1080x1920px touch screens",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js"
+  },
+  "keywords": ["game", "puzzle", "touch"],
+  "author": "",
+  "license": "ISC"
+}

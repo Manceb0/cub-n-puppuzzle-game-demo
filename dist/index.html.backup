@@ -1,0 +1,767 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Cub n Pup - puzzle game demo&lt;/title&gt;
+    &lt;meta name="viewport" content="width=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;
+    &lt;link rel="stylesheet" href="./style.css"&gt;
+
+  &lt;/head&gt;
+    
+  &lt;body&gt;
+  &lt;div class="top-bar"&gt;
+  &lt;button class="button level-select-button"&gt;Levels&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;ol class="level-list"&gt;&lt;/ol&gt;
+
+&lt;canvas&gt;&lt;/canvas&gt;
+&lt;p class="instruction"&gt;&lt;/p&gt;
+&lt;button class="button next-level-button"&gt;Next level&lt;/button&gt;
+
+&lt;div class="levels"&gt;
+
+&lt;pre id="intro-fixed1" data-blurb="Tutorial"&gt;
+blurb: Tutorial
+instruction: Drag cub to star
+---
+*=.=.
+    !
+. . .
+    !
+@=.=.
+&lt;/pre&gt;
+
+&lt;pre id="intro-fixed2" data-blurb="Tutorial"&gt;
+blurb: Tutorial
+instruction: Drag grid to rotate. Cub and star moves with grid. Orange links stay in place.
+---
+* . .
+    !
+. . .
+    !
+@=.=.
+&lt;/pre&gt;
+
+&lt;pre id="intro-fixed3" data-blurb="★"&gt;
+blurb: ★
+---
+@=. .
+
+. . .
+    !
+*=. .
+&lt;/pre&gt;
+
+&lt;pre id="intro-free1" data-blurb="Tutorial"&gt;
+blurb: Tutorial
+instruction: Blue links move with grid. Rotate grid to connect blue and orange links in different ways.
+---
+@-. .
+!   | 
+. . .
+    |
+*-.-.
+&lt;/pre&gt;
+
+&lt;pre id="m3x3-2-med" data-blurb="★"&gt;
+blurb: ★
+---
+. . *
+| | | 
+. . .
+| | | 
+@ .=.
+&lt;/pre&gt;
+
+&lt;pre id="m3x3-fixed-switch" data-blurb="★"&gt;
+blurb: ★
+---
+*=.-.
+ 
+. . .
+    | 
+@-. .
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-2" data-blurb="★"&gt;
+blurb: ★
+---
+. .=. .
+  | !  
+. . .-*
+  |    
+. . . .
+       
+. @-. .
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-1" data-blurb="★"&gt;
+blurb: ★
+---
+. . . .
+       
+* . . @
+  | ! |
+. . . .
+  !    
+. . . .
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-3" data-blurb="★"&gt;
+blurb: ★
+---
+. @ . .
+! |    
+. . . .
+      |
+.=.=.-.
+|       
+. * . .
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-4" data-blurb="★"&gt;
+blurb: ★
+---
+. . . .
+       
+* . . .
+    !  
+. . .-.
+!      
+.=.=. @
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-5" data-blurb="★"&gt;
+blurb: ★
+---
+.-.-.-.
+|       
+@ .-.-.
+       
+* .=. .
+!   |   
+.-.-. .
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-6-med" data-blurb="★"&gt;
+blurb: ★
+---
+. * . .
+
+.-.=. .
+  |
+. . . .
+!   |
+.=. @ .
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-7-hard1" data-blurb="★★"&gt;
+blurb: ★★
+---
+. . *-.
+       
+.-.=. .
+      |
+.=. . .
+  | |  
+@-.-.=.
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-8-hard2" data-blurb="★★"&gt;
+blurb: ★★
+---
+.-@ .=.
+       
+. . . .
+    |  
+.-. .-*
+  |    
+. .=.-.
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-9-hard1" data-blurb="★★"&gt;
+blurb: ★★
+---
+. . .=.
+  !    
+@-. .-.
+     
+. .=. .
+       
+. . * .
+&lt;/pre&gt;
+
+&lt;pre id="m4x4-10-hard1" data-blurb="★★"&gt;
+blurb: ★★
+---
+. @=. .
+  |   
+. .-.-.
+       
+.-.-.-.
+!     ! 
+. * . .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-3" data-blurb="★"&gt;
+. . . . .
+  | !   
+. . .-. .
+  |     
+. . . . *
+  |     
+. . .=. .
+  |     
+. @ . . .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-1" data-blurb="★"&gt;
+@-.-. .-.
+    |    
+. . . . .
+         
+. . .=. .
+         
+. . . .=.
+    |    
+. .=.-* .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-2" data-blurb="★★"&gt;
+. . . . .
+        
+. .=.-. @
+|       !
+. . . .-.
+        
+.=. . .=.
+!       
+* . . . .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-4" data-blurb="★★"&gt;
+. . . .-.
+      ! 
+. .-. . .
+  !     |
+.=. . . .
+|        
+. . . . *
+|        
+.-@=. .=.
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-5" data-blurb="★★"&gt;
+. . . . .
+
+. . .-. *
+    !
+. . .-. .
+
+.=. . . .
+    |
+. @-. . .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-6" data-blurb="★★"&gt;
+. . .-.-.
+!   !    
+. .=.-. .
+|   
+. .-. .-@
+!
+* .=. . .
+      |
+.=. .-.=.
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-7" data-blurb="★★★"&gt;
+.=* . @=.
+|
+. .=. . .
+|   | |
+.=. . .-.
+        |
+. . . .=.
+!    
+. .-.-. .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-8" data-blurb="★★★"&gt;
+. * . .-.
+  |     
+. . .=.-.
+!       | 
+. . . . .
+        
+. .-. .=.
+        |
+. . .=.-@
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-9" data-blurb="★★★"&gt;
+.-.-. . .
+    |    
+. . . .-@
+  !      
+* . .-. .
+|   !    
+.-. . .=.
+    |   !
+. . .=. .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-10" data-blurb="★★"&gt;
+. . . . .
+         
+. . . .-@
+  !      
+* . .=. .
+|   !    
+.-. . . .
+         
+. . . . .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-11" data-blurb="★★★"&gt;
+. . . .=.
+  |     
+. . . .=.
+|        
+. . .-. .
+! |     
+. .=. . .
+|   !   !
+.-@ . * .
+&lt;/pre&gt;
+
+&lt;pre id="m5x5-12" data-blurb="★★"&gt;
+. . .=.=.
+        
+. . . . .
+        
+. . . . @
+        
+. . . . .
+        
+* . .=.=.
+&lt;/pre&gt;
+
+&lt;pre id="m6x6-1-hard1" data-blurb="★★★"&gt;
+. . * . . .
+  ! | |  
+. .-. .-. .
+          |
+. . . . .-.
+      | ! |
+. . .=. . .
+    |
+@-.-. .-. .
+          |
+. .=. . .-.
+&lt;/pre&gt;
+
+&lt;pre id="m6x6-2" data-blurb="★★★"&gt;
+@ .=. . .=.
+  | | !
+. . . .=. .
+  |     |
+. . . .-. .
+|   !
+. . . . . *
+|     |
+.=. .-. . .
+  |   | |
+.-. . . .=.
+&lt;/pre&gt;
+
+&lt;pre id="m6x6-3" data-blurb="★★★"&gt;
+.=. .=.-.-*
+  |        
+.-. . . . .
+        | !
+. . .-.-. .
+!          
+.-. .=.=. .
+           
+@ .=. . . .
+  |     !
+. .-. .-. .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-4x4-intro" data-blurb="Tutorial"&gt;
+instruction: Green links pivot with grid, but point in the same direction
+---
+. .-* .
+  |    
+. . . .
+       
+. .&gt;. .
+       
+. @ . .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-5x5-2" data-blurb="★★"&gt;
+. . .-.-@
+        
+. .&lt;. . .
+        
+.&gt;. . . .
+| !      
+.-.-. . *
+  !     
+. . . . .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-5x5-swirly" data-blurb="★★★"&gt;
+. . . . .
+      ^ 
+.&lt;. . . *
+        
+. . . . .
+        
+@ . . .&gt;.
+  v     
+. . . . .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-5x5-1" data-blurb="★★★"&gt;
+. .-. . .
+      ^ 
+. .&lt;.=.=.
+        
+.&gt;. . .-@
+        
+* . . .=.
+        
+. . . . .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-5x5-3" data-blurb="★★"&gt;
+.=. . .-*
+    v   
+. . . . .
+         
+. . .-.J.
+         
+@-. . . .
+    v   
+.&lt;. . . .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-5x5-4" data-blurb="★★★"&gt;
+.-.-. @&gt;.
+!     ^ 
+. . . . .
+  |      
+. . . . .
+  |     
+. . . .=*
+    ^    
+. . .-. .&gt;
+&lt;/pre&gt;
+
+&lt;pre id="pivot-5x5-5" data-blurb="★★★"&gt;
+.-. . . *
+        
+. .&gt;. . .
+|       v
+.-. . . .
+  ^      
+. . .-. .
+      v 
+@=.=. . .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-5x5-6" data-blurb="★★★"&gt;
+. . .&gt;. .
+  ! |    
+@=. .-. .
+        
+. . . .=.&gt;
+         
+. . . . .
+         
+. *&gt;.&lt;. .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-5x5-7" data-blurb="★★★"&gt;
+* . @ . .
+v   |   
+. . . . .
+      !  
+. . . . .
+^     ! !
+. .-. . .
+  !     
+. . . . .
+    v
+&lt;/pre&gt;
+
+&lt;pre id="pivot-6x6-1" data-blurb="★★★"&gt;
+. . . . . .
+| v         
+@ . . . . *
+  | |      
+. . . . . .
+| !   ^ | K
+. . . .-.=.
+|          
+. .-. . . .
+v          
+.&gt;. . . . .
+&lt;/pre&gt;
+
+&lt;pre id="pivot-6x6-3" data-blurb="★★★"&gt;
+. @-. .&gt;.-.
+          
+. . . . . .
+          |
+* .&gt;. .=. .
+    !      
+. . . . . .&gt;
+      |   ^
+. . . .=. .
+           
+. .=. . .=.&gt;
+&lt;/pre&gt;
+
+&lt;pre id="pivot-6x6-2" data-blurb="★★★"&gt;
+. .-.-. .=.
+      v   
+. . . . . .
+  |     ! v
+.&gt;. . . . *
+    ^      
+. . . . . .
+|          
+. .-.&lt;. . .
+! |       |
+. . . .&gt;.-@
+&lt;/pre&gt;
+
+&lt;pre id="m44" data-blurb="★★"&gt;
+. .=. *-.
+        
+. . .=. .
+!        
+. . . . .
+  |   ! 
+. . . . .
+  |     |
+. @ . .=.
+&lt;/pre&gt;
+
+&lt;pre id="m45" data-blurb="★★"&gt;
+@ * .&gt;. .
+        
+. .=.=. .
+|     | 
+.&gt;. . . .
+        
+. . . .&gt;.
+|       
+.=. . .-.
+&lt;/pre&gt;
+
+&lt;pre id="m46" data-blurb="★★★"&gt;
+.-. . .
+    ^ 
+. . . .
+       
+.L. . .
+      !
+@ . .-*
+&lt;/pre&gt;
+
+&lt;pre id="m47" data-blurb="★★"&gt;
+@ . . . . .
+v v v v v v
+. . . . . .
+ 
+. . . . . .
+           
+. . . . . .
+  v v v v v
+. . . . . .
+           
+. . . .=. *
+v v v v   v
+&lt;/pre&gt;
+
+&lt;pre id="m48" data-blurb="★"&gt;
+.-.&lt;.&gt;.=. .
+W !       |
+. . .A. . *
+    |   |  
+. .=. . . .
+^ !        
+. .D.-.=.=@
+          | 
+. . .-.-. .
+|          
+.#.=. .&lt;. .
+    v     v
+&lt;/pre&gt;
+
+&lt;pre id="m49" data-blurb="★★★"&gt;
+. . .-@ .
+    |   
+. . . .J.
+        
+* . . . .
+| !     !
+. . . . .
+    v   !
+. . . .-.
+&lt;/pre&gt;
+
+&lt;pre id="m50" data-blurb="★★★"&gt;
+*=. . .
+    v  
+. . . .
+^     |
+. . . .
+  ^   |
+@ .&gt;. .
+&lt;/pre&gt;
+
+&lt;pre id="rotate-tut" data-blurb="Tutorial"&gt;
+instruction: Red links are fixed in place, but rotate with grid
+---
+. . . .
+       
+@ .4. .
+  |    
+. . .-*
+       
+. . . .
+&lt;/pre&gt;
+
+&lt;pre id="rotate1" data-blurb="★"&gt;
+. . .-*
+    |  
+. . . .
+    5  
+.4. . .
+|      
+@ . . .
+&lt;/pre&gt;
+
+&lt;pre id="rotate2" data-blurb="★★"&gt;
+@ .-.=.
+    |  
+. . .4.
+    |  
+* . . .
+|   |  
+. . . . 
+&lt;/pre&gt;
+
+&lt;pre id="rotate3" data-blurb="★★"&gt;
+. . * .
+! 5 v  
+. . . @
+  |    
+. .4. .
+  !    
+. . . .
+&lt;/pre&gt;
+
+&lt;pre id="rotate3b" data-blurb="★★"&gt;
+* . . .
+! 5    
+. . . @
+  |    
+. .4. .
+  !    
+. . . .
+&lt;/pre&gt;
+
+&lt;pre id="rotate-5x5-1" data-blurb="★★"&gt;
+. . . .-@
+      8 
+. .=. . .
+        
+*=. . . .
+        
+. .-. . .
+        
+. . . . .
+&lt;/pre&gt;
+
+&lt;pre id="rotate-5x5-2" data-blurb="★★"&gt;
+. . . . .
+        
+. . . .6*
+  |     
+. . . .=.
+  |     
+.4. . . .
+        |
+. . . .-@
+&lt;/pre&gt;
+
+&lt;pre id="rotate-5x5-2b" data-blurb="★★★"&gt;
+. . . . .
+  !   | 
+.-.-. . .
+  v   |
+. . .-. .
+        
+@ . . . .
+    5   
+. . .=* .
+&lt;/pre&gt;
+
+&lt;pre id="rotate-6x6-1" data-blurb="★★★"&gt;
+@4.=. . . .
+          
+. . . . . .
+      v 8 |
+.-.-. . . .
+!   !   ^   
+. . . . . .
+           
+. .&gt;. . . .
+!          
+* . .4. . .
+&lt;/pre&gt;
+
+&lt;pre id="rotate-6x6-2" data-blurb="★★★"&gt;
+. . *&lt;. . .
+          
+.=. .-. . .
+        5
+. . . .-. .
+        |   
+. . . . . .
+           
+. . . . . .
+    5     | 
+. .=. . @-.
+&lt;/pre&gt;
+
+&lt;pre id="rotate-6x6-3" data-blurb="★★★"&gt;
+.4. . . . @
+!          
+.-. . .=. .
+! 
+. . . . . .
+!           
+.&gt;.6. . . .
+!          
+. . . .=.-.
+      ^    
+. . . . * .
+&lt;/pre&gt;
+
+
+&lt;/div&gt;
+    &lt;script  src="./script.js"&gt;&lt;/script&gt;
+
+  &lt;/body&gt;
+  
+&lt;/html&gt;
